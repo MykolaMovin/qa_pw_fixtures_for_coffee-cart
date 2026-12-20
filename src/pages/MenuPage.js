@@ -1,4 +1,6 @@
 const { expect } = require('@playwright/test');
+import { COFFEE_PRICES } from '../constants';
+import { priceFormatStr } from '../common/helpers/getPriceForQuantity';
 
 export class MenuPage {
   constructor(page) {
@@ -10,7 +12,7 @@ export class MenuPage {
     this.americanoCup = page.getByTestId('Americano');
     this.cartLink = page.getByLabel('Cart page');
     this.totalCheckout = page.getByTestId('checkout');
-    this.promoMessage = page.getByText("It's your lucky day! Get an extra cup of Mocha for $4.");
+    this.promoMessage = page.getByText(`It's your lucky day! Get an extra cup of Mocha for ${priceFormatStr(COFFEE_PRICES.mocha).replace(/\.00$/, '')}.`);
     this.yesPromoButton = page.getByRole('button', { name: 'Yes, of course!' });
     this.noPromoButton = page.getByRole('button', { name: "Nah, I'll skip." });
   }
